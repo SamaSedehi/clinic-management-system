@@ -41,11 +41,16 @@ export async function GET(request: Request) {
       };
       // اطلاعات تماس پزشک فقط در پنل‌های مدیریتی و حساب خود پزشک قابل مشاهده است.
       if (me.role === "patient") {
-        const publicDoctor = { ...result };
-        delete publicDoctor.email;
-        delete publicDoctor.phone;
-        return publicDoctor;
-      }
+  const publicDoctor: typeof result & {
+    email?: string;
+    phone?: string;
+  } = { ...result };
+
+  delete publicDoctor.email;
+  delete publicDoctor.phone;
+
+  return publicDoctor;
+}
       return result;
     });
     return Response.json({ rows });
