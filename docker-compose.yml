@@ -1,0 +1,17 @@
+services:
+  clinic:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: clinic-management-system-web
+
+    ports:
+      - "3000:3000"
+
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      HOSTNAME: "0.0.0.0"
+
+    restart: unless-stopped
